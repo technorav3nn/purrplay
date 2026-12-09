@@ -7,3 +7,5 @@ edition = "2024"
 screencapturekit = "0.2"
 tokio = { version = "1", features = ["full"] }
 bytes = "1"
+gpui-kit = "0.13.0"
+catppuccin = "2.9.1"
