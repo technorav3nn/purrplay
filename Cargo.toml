@@ -1,0 +1,9 @@
+[package]
+name = "purrplay"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+screencapturekit = "0.2"
+tokio = { version = "1", features = ["full"] }
+bytes = "1"
