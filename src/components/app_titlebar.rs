@@ -1,8 +1,4 @@
-use gpui_kit::{
-    assets::IconName,
-    component::{TitleBar, badge::Badge, button::Button},
-    *,
-};
+use gpui_kit::{component::TitleBar, *};
 
 pub struct AppTitlebar {}
 
@@ -13,9 +9,15 @@ impl AppTitlebar {
 }
 
 impl Render for AppTitlebar {
-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
         TitleBar::new()
-            .child(div().flex().items_center().gap_3().child("purrplay"))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_3()
+                    .child("pawse - ez replay buffers!"),
+            )
             .child(div().flex().items_center().gap_2().child("not recording!"))
     }
 }

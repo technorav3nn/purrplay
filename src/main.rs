@@ -1,24 +1,18 @@
 mod components;
 mod theme;
+mod views;
 
-use gpui_kit::component::ActiveTheme;
 use gpui_kit::*;
 use gpui_kit::{
-    component::{
-        Theme, ThemeSet,
-        button::{Button, ButtonVariants},
-        label::Label,
-    },
+    component::{Theme, ThemeSet},
     private::serde_json,
 };
 use std::rc::Rc;
 
 use crate::components::app_sidebar::AppSidebar;
-use crate::components::app_titlebar::AppTitlebar;
 
 struct Root {
     sidebar: Entity<AppSidebar>,
-    titlebar: Entity<AppTitlebar>,
 }
 
 fn apply_catppuccin(cx: &mut App) {
@@ -37,12 +31,11 @@ fn apply_catppuccin(cx: &mut App) {
 }
 
 impl Render for Root {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
         div()
             .size_full()
             .flex()
             .flex_col()
-            .child(self.titlebar.clone())
             .child(self.sidebar.clone())
     }
 }
@@ -59,12 +52,16 @@ fn main() {
                 traffic_light_position: Some(point(px(9.0), px(9.0))),
             }),
             kind: WindowKind::Normal,
+            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(
+                None,
+                size(px(500.0), px(400.0)),
+                cx,
+            ))),
             ..Default::default()
         };
         open_window(options, cx, |_, cx| {
             cx.new(|cx| Root {
                 sidebar: cx.new(AppSidebar::new),
-                titlebar: cx.new(AppTitlebar::new),
             })
         })
         .detach_and_log_err(cx);
